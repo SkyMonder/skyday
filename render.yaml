@@ -1,0 +1,21 @@
+# Render manifest for SkyDay (frontend static site, backend web service, and postgres)
+services:
+  - type: web
+    name: skyday-backend
+    env: node
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+  - type: static_site
+    name: skyday-frontend
+    env: static
+    buildCommand: cd frontend && npm install && npm run build
+    publishPath: frontend/dist
+    plan: free
+databases:
+  - name: skyday-db
+    databaseName: skyday
+    plan: free
